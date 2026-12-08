@@ -1,0 +1,7 @@
+body { background: #f5f7fb; color: #202938; }
+.navbar-brand { font-weight: 700; letter-spacing: .2px; }
+.metric { border: 0; border-radius: 14px; box-shadow: 0 4px 18px rgba(20,35,60,.06); }
+.metric .display-6 { font-size: 1.8rem; font-weight: 650; margin-top: .5rem; }
+.card { border: 0; border-radius: 14px; box-shadow: 0 4px 18px rgba(20,35,60,.05); }
+.form-card { max-width: 620px; }
+.table { background: white; }
