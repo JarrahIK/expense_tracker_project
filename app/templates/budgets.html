@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Budgets | Pocket Ledger{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3">Budgets</h1><a class="btn btn-primary" href="{{ url_for('budgets.add') }}">Create budget</a></div>
+<div class="row g-3">
+{% for budget, usage in budgets %}
+<div class="col-md-6"><div class="card"><div class="card-body">
+<div class="d-flex justify-content-between"><h2 class="h5">{{ budget.category }}</h2><span>{{ '%02d'|format(budget.month) }}/{{ budget.year }}</span></div>
+<p class="mb-1">{{ '%.2f'|format(usage.spent_cents / 100) }} / {{ '%.2f'|format(usage.limit_cents / 100) }} JD spent</p>
+<div class="progress mb-3"><div class="progress-bar {{ 'bg-danger' if usage.percentage > 100 else '' }}" style="width: {{ [usage.percentage, 100]|min }}%"></div></div>
+<p class="text-muted">Remaining: {{ '%.2f'|format(usage.remaining_cents / 100) }} JD</p>
+<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('budgets.edit', budget_id=budget.id) }}">Edit</a>
+<form class="d-inline" method="post" action="{{ url_for('budgets.delete', budget_id=budget.id) }}"><button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this budget?')">Delete</button></form>
+</div></div></div>
+{% else %}<p class="text-muted">No budgets created yet.</p>{% endfor %}
+</div>
+{% endblock %}
